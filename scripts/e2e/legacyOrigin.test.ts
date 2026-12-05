@@ -22,10 +22,10 @@ afterEach(() => {
     rmSync(root, { recursive: true, force: true });
 });
 
-const registration = () => {
+const registration = (title = '元のtest') => {
   const test = {
     file: 'e2e/original.spec.ts',
-    titlePath: ['元のsuite', '元のtest'],
+    titlePath: ['元のsuite', title],
     project: 'chromium',
     repeatEachIndex: 0,
     expectedStatus: 'passed' as const,
@@ -38,7 +38,10 @@ const registration = () => {
 };
 
 // trustedRevision.testと同じ実Git fixture手順で、worktreeとobjectを独立させる。
-const fixture = (bucket = 'tests') => {
+const fixture = (
+  bucket = 'tests',
+  otherTests: ReturnType<typeof registration>[] = [],
+) => {
   const root = mkdtempSync(join(tmpdir(), 'e2e-legacy-origin-'));
   roots.push(root);
   const git = (...args: string[]) =>
@@ -71,7 +74,7 @@ const fixture = (bucket = 'tests') => {
   const original = registration();
   const manifest = {
     schemaVersion: 1,
-    tests: bucket === 'tests' ? [original] : [],
+    tests: bucket === 'tests' ? [original, ...otherTests] : [],
     registered:
       bucket === 'registered'
         ? [
@@ -113,40 +116,48 @@ const fixture = (bucket = 'tests') => {
 };
 
 describe('replacement originのGit object証明', () => {
-  it('統合元も祖先manifestの実登録と完全一致する必要がある', async () => {
-    const input = fixture();
-    const other = structuredClone(input.entry.origin.registration);
-    other.titlePath = ['元のsuite', '別のtest'];
-    other.key = legacyKey(other.profile, other);
-    input.manifest.tests.push(other);
-    input.writeManifest();
-    const revision = input.commit();
-    Reflect.set(input.entry, 'absorbed', [
-      {
-        origin: { revision, registration: structuredClone(other) },
-        checks: ['件数表示を確認'],
-      },
-    ]);
+  it('統合元が祖先manifestの実登録と一致しなければ拒否する', async () => {
+    const other = registration('別のtest');
+    const input = fixture('tests', [other]);
     await expect(
-      verifyLegacyOrigins(input.root, input.execution),
-    ).resolves.toBeUndefined();
-    other.fingerprint = 'b'.repeat(64);
-    Reflect.set(input.entry, 'absorbed', [
-      {
-        origin: { revision, registration: other },
-        checks: ['件数表示を確認'],
-      },
-    ]);
-    await expect(
-      verifyLegacyOrigins(input.root, input.execution),
+      verifyLegacyOrigins(input.root, {
+        ...input.execution,
+        entries: [
+          {
+            ...input.entry,
+            absorbed: [
+              {
+                origin: {
+                  revision: input.revision,
+                  registration: { ...other, fingerprint: 'b'.repeat(64) },
+                },
+                checks: ['件数表示を確認'],
+              },
+            ],
+          },
+        ],
+      }),
     ).rejects.toThrow('旧app登録');
   });
-  it('同じrevisionは一度だけ取得し、working treeの偽造を参照しない', async () => {
-    const input = fixture();
+  it('置換元と統合元の同じrevisionは一度だけ取得し、working treeの偽造を参照しない', async () => {
+    const other = registration('別のtest');
+    const input = fixture('tests', [other]);
     input.write('e2e/ledger/legacy-tests.generated.json', '{}');
-    input.execution.entries.push(structuredClone(input.entry));
     await expect(
-      verifyLegacyOrigins(input.root, input.execution),
+      verifyLegacyOrigins(input.root, {
+        ...input.execution,
+        entries: [
+          {
+            ...input.entry,
+            absorbed: [
+              {
+                origin: { revision: input.revision, registration: other },
+                checks: ['件数表示を確認'],
+              },
+            ],
+          },
+        ],
+      }),
     ).resolves.toBeUndefined();
     expect(readRevisionFile).toHaveBeenCalledTimes(1);
   });
