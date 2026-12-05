@@ -515,21 +515,6 @@
       "file": "e2e/scenarios/search.spec.ts",
       "titlePath": [
         "シナリオ検索",
-        "シナリオカードが表示される"
-      ],
-      "project": "chromium",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"シナリオカードが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "f7a74bc32cdf3d03feb487ebc223618ce12c1d81b6cd29ec6999e1711be813d4",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/scenarios/search.spec.ts",
-      "titlePath": [
-        "シナリオ検索",
         "シナリオカードをクリックすると詳細ページに遷移する"
       ],
       "project": "chromium",
@@ -539,36 +524,6 @@
       "key": "[\"app\",\"chromium\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"シナリオカードをクリックすると詳細ページに遷移する\"],0]",
       "profile": "app",
       "fingerprint": "b769971098f92e6ba6b01c21c6b1b106b41b4148a1f77c15a6c5ea5909cd2b4d",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/scenarios/search.spec.ts",
-      "titlePath": [
-        "シナリオ検索",
-        "シナリオ一覧ページが表示される"
-      ],
-      "project": "chromium",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"シナリオ一覧ページが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "ef75d34a1cf7211517ef351068ca9affbd895b261d4bf20d18f3a64d095af0c2",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/scenarios/search.spec.ts",
-      "titlePath": [
-        "シナリオ検索",
-        "シナリオ名で検索できる"
-      ],
-      "project": "chromium",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"シナリオ名で検索できる\"],0]",
-      "profile": "app",
-      "fingerprint": "b6eef414eed1aa41b435295bd2b97585b1b7df1dee0ae31c36f75291450e685d",
       "serialGroup": null
     },
     {
@@ -602,51 +557,6 @@
       "serialGroup": null
     },
     {
-      "file": "e2e/scenarios/search.spec.ts",
-      "titlePath": [
-        "シナリオ検索",
-        "検索結果の件数が表示される"
-      ],
-      "project": "chromium",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"検索結果の件数が表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "4f3f99e4f4c9b679d4bf4d25ede6fdcbe1b6acc8bbb485a59abc2e06fccb3119",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/sessions/public.spec.ts",
-      "titlePath": [
-        "セッション公開卓",
-        "セッションカードまたは空メッセージが表示される"
-      ],
-      "project": "chromium",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"セッションカードまたは空メッセージが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "98c97f4611b6b1ceadb3059234d42645c350a6fda8e2478d691ceb00512c9f20",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/sessions/public.spec.ts",
-      "titlePath": [
-        "セッション公開卓",
-        "セッション一覧ページが表示される"
-      ],
-      "project": "chromium",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"セッション一覧ページが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "1120b3e951b6cdb8abeabe4df9e37c21cdbfbc3f5d6465eae00e1cdab196131c",
-      "serialGroup": null
-    },
-    {
       "file": "e2e/sessions/public.spec.ts",
       "titlePath": [
         "セッション公開卓",
@@ -659,36 +569,6 @@
       "key": "[\"app\",\"chromium\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"ソートを変更するとURLに反映される\"],0]",
       "profile": "app",
       "fingerprint": "1dda6f75707e43d6b596a4298a832ee4e2adae19063628d07bc53da4fed5fa64",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/sessions/public.spec.ts",
-      "titlePath": [
-        "セッション公開卓",
-        "デフォルトで「公開卓を探す」タブがアクティブ"
-      ],
-      "project": "chromium",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"デフォルトで「公開卓を探す」タブがアクティブ\"],0]",
-      "profile": "app",
-      "fingerprint": "cf896b69d762f48b8b8176b059f1ddd2b608495f201849b74dc720bb0e2a4824",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/sessions/public.spec.ts",
-      "titlePath": [
-        "セッション公開卓",
-        "検索結果の件数が表示される"
-      ],
-      "project": "chromium",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"検索結果の件数が表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "bdf84dc0a1b87c46a5469a2453d94aef08d97f24d7d79d47d09296d31e81de2c",
       "serialGroup": null
     },
     {
@@ -1083,81 +963,6 @@
       "key": "[\"app\",\"chromium-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"カードをクリックすると詳細ページに遷移する\"],0]",
       "profile": "app",
       "fingerprint": "6cf44ddf5a83b0a93218670d33aa43562ba52d8da4bc7ba7a124dcaa981b66c9",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/auth/feedback.spec.ts",
-      "titlePath": [
-        "フィードバック一覧",
-        "フィードバックカードが表示される"
-      ],
-      "project": "chromium-auth",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"フィードバックカードが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "02291364d412bed6d2ef443a32a7aab0e22b516a976a8dabe02b9cd3970ee99f",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/auth/feedback.spec.ts",
-      "titlePath": [
-        "フィードバック一覧",
-        "フィードバック件数が表示される"
-      ],
-      "project": "chromium-auth",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"フィードバック件数が表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "2c7af6c809bb4e31ae6d987f2b0adb11ecd2feaadfcc0ba6ca6266ac3fb12e32",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/auth/feedback.spec.ts",
-      "titlePath": [
-        "フィードバック一覧",
-        "ページヘッダーが表示される"
-      ],
-      "project": "chromium-auth",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"ページヘッダーが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "f77b7cccd6485e06c9987695927676e21e1f5ca23bfe071800d1d261762a4e91",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/auth/feedback.spec.ts",
-      "titlePath": [
-        "フィードバック一覧",
-        "新規投稿ボタンが表示される"
-      ],
-      "project": "chromium-auth",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"新規投稿ボタンが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "a91cf013a020fdc0f674910d971a685b627fb9f26d2ab61aefbfe93b4de591a4",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/auth/feedback.spec.ts",
-      "titlePath": [
-        "フィードバック一覧",
-        "検索入力が表示される"
-      ],
-      "project": "chromium-auth",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"chromium-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"検索入力が表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "1962109e254afee13217113e79801eb986e4e2c51a0373d9eaa164529a8c00d1",
       "serialGroup": null
     },
     {
@@ -2997,21 +2802,6 @@
       "file": "e2e/scenarios/search.spec.ts",
       "titlePath": [
         "シナリオ検索",
-        "シナリオカードが表示される"
-      ],
-      "project": "mobile-chrome",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"シナリオカードが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "f7a74bc32cdf3d03feb487ebc223618ce12c1d81b6cd29ec6999e1711be813d4",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/scenarios/search.spec.ts",
-      "titlePath": [
-        "シナリオ検索",
         "シナリオカードをクリックすると詳細ページに遷移する"
       ],
       "project": "mobile-chrome",
@@ -3021,36 +2811,6 @@
       "key": "[\"app\",\"mobile-chrome\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"シナリオカードをクリックすると詳細ページに遷移する\"],0]",
       "profile": "app",
       "fingerprint": "b769971098f92e6ba6b01c21c6b1b106b41b4148a1f77c15a6c5ea5909cd2b4d",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/scenarios/search.spec.ts",
-      "titlePath": [
-        "シナリオ検索",
-        "シナリオ一覧ページが表示される"
-      ],
-      "project": "mobile-chrome",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"シナリオ一覧ページが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "ef75d34a1cf7211517ef351068ca9affbd895b261d4bf20d18f3a64d095af0c2",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/scenarios/search.spec.ts",
-      "titlePath": [
-        "シナリオ検索",
-        "シナリオ名で検索できる"
-      ],
-      "project": "mobile-chrome",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"シナリオ名で検索できる\"],0]",
-      "profile": "app",
-      "fingerprint": "b6eef414eed1aa41b435295bd2b97585b1b7df1dee0ae31c36f75291450e685d",
       "serialGroup": null
     },
     {
@@ -3084,51 +2844,6 @@
       "serialGroup": null
     },
     {
-      "file": "e2e/scenarios/search.spec.ts",
-      "titlePath": [
-        "シナリオ検索",
-        "検索結果の件数が表示される"
-      ],
-      "project": "mobile-chrome",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"検索結果の件数が表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "4f3f99e4f4c9b679d4bf4d25ede6fdcbe1b6acc8bbb485a59abc2e06fccb3119",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/sessions/public.spec.ts",
-      "titlePath": [
-        "セッション公開卓",
-        "セッションカードまたは空メッセージが表示される"
-      ],
-      "project": "mobile-chrome",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"セッションカードまたは空メッセージが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "98c97f4611b6b1ceadb3059234d42645c350a6fda8e2478d691ceb00512c9f20",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/sessions/public.spec.ts",
-      "titlePath": [
-        "セッション公開卓",
-        "セッション一覧ページが表示される"
-      ],
-      "project": "mobile-chrome",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"セッション一覧ページが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "1120b3e951b6cdb8abeabe4df9e37c21cdbfbc3f5d6465eae00e1cdab196131c",
-      "serialGroup": null
-    },
-    {
       "file": "e2e/sessions/public.spec.ts",
       "titlePath": [
         "セッション公開卓",
@@ -3141,36 +2856,6 @@
       "key": "[\"app\",\"mobile-chrome\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"ソートを変更するとURLに反映される\"],0]",
       "profile": "app",
       "fingerprint": "1dda6f75707e43d6b596a4298a832ee4e2adae19063628d07bc53da4fed5fa64",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/sessions/public.spec.ts",
-      "titlePath": [
-        "セッション公開卓",
-        "デフォルトで「公開卓を探す」タブがアクティブ"
-      ],
-      "project": "mobile-chrome",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"デフォルトで「公開卓を探す」タブがアクティブ\"],0]",
-      "profile": "app",
-      "fingerprint": "cf896b69d762f48b8b8176b059f1ddd2b608495f201849b74dc720bb0e2a4824",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/sessions/public.spec.ts",
-      "titlePath": [
-        "セッション公開卓",
-        "検索結果の件数が表示される"
-      ],
-      "project": "mobile-chrome",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"検索結果の件数が表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "bdf84dc0a1b87c46a5469a2453d94aef08d97f24d7d79d47d09296d31e81de2c",
       "serialGroup": null
     },
     {
@@ -3565,81 +3250,6 @@
       "key": "[\"app\",\"mobile-chrome-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"カードをクリックすると詳細ページに遷移する\"],0]",
       "profile": "app",
       "fingerprint": "6cf44ddf5a83b0a93218670d33aa43562ba52d8da4bc7ba7a124dcaa981b66c9",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/auth/feedback.spec.ts",
-      "titlePath": [
-        "フィードバック一覧",
-        "フィードバックカードが表示される"
-      ],
-      "project": "mobile-chrome-auth",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"フィードバックカードが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "02291364d412bed6d2ef443a32a7aab0e22b516a976a8dabe02b9cd3970ee99f",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/auth/feedback.spec.ts",
-      "titlePath": [
-        "フィードバック一覧",
-        "フィードバック件数が表示される"
-      ],
-      "project": "mobile-chrome-auth",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"フィードバック件数が表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "2c7af6c809bb4e31ae6d987f2b0adb11ecd2feaadfcc0ba6ca6266ac3fb12e32",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/auth/feedback.spec.ts",
-      "titlePath": [
-        "フィードバック一覧",
-        "ページヘッダーが表示される"
-      ],
-      "project": "mobile-chrome-auth",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"ページヘッダーが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "f77b7cccd6485e06c9987695927676e21e1f5ca23bfe071800d1d261762a4e91",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/auth/feedback.spec.ts",
-      "titlePath": [
-        "フィードバック一覧",
-        "新規投稿ボタンが表示される"
-      ],
-      "project": "mobile-chrome-auth",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"新規投稿ボタンが表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "a91cf013a020fdc0f674910d971a685b627fb9f26d2ab61aefbfe93b4de591a4",
-      "serialGroup": null
-    },
-    {
-      "file": "e2e/auth/feedback.spec.ts",
-      "titlePath": [
-        "フィードバック一覧",
-        "検索入力が表示される"
-      ],
-      "project": "mobile-chrome-auth",
-      "repeatEachIndex": 0,
-      "expectedStatus": "passed",
-      "annotations": [],
-      "key": "[\"app\",\"mobile-chrome-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"検索入力が表示される\"],0]",
-      "profile": "app",
-      "fingerprint": "1962109e254afee13217113e79801eb986e4e2c51a0373d9eaa164529a8c00d1",
       "serialGroup": null
     },
     {
@@ -4968,6 +4578,60 @@
   ],
   "registered": [
     {
+      "file": "e2e/scenarios/search.spec.ts",
+      "titlePath": [
+        "シナリオ検索",
+        "シナリオ名で検索できる"
+      ],
+      "project": "chromium",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "annotations": [],
+      "key": "[\"app\",\"chromium\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"シナリオ名で検索できる\"],0]",
+      "profile": "app",
+      "fingerprint": "53b0b6b3359c0d8c54d2b81f901b617a632590d10ddd85c8d367681d1ab65ec7",
+      "serialGroup": null,
+      "caseId": "legacy-search-overview",
+      "variant": "default",
+      "binding": "main"
+    },
+    {
+      "file": "e2e/sessions/public.spec.ts",
+      "titlePath": [
+        "セッション公開卓",
+        "セッション一覧ページが表示される"
+      ],
+      "project": "chromium",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "annotations": [],
+      "key": "[\"app\",\"chromium\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"セッション一覧ページが表示される\"],0]",
+      "profile": "app",
+      "fingerprint": "12c9868dbe64daf74251aa0cab22a72d1eb5aa90e21c44a641648de97f3195da",
+      "serialGroup": null,
+      "caseId": "legacy-public-sessions-overview",
+      "variant": "default",
+      "binding": "main"
+    },
+    {
+      "file": "e2e/auth/feedback.spec.ts",
+      "titlePath": [
+        "フィードバック一覧",
+        "ページヘッダーが表示される"
+      ],
+      "project": "chromium-auth",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "annotations": [],
+      "key": "[\"app\",\"chromium-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"ページヘッダーが表示される\"],0]",
+      "profile": "app",
+      "fingerprint": "8751e844310524cda537cbf207a898e4dab588a140f882095b13af5fa9fb7654",
+      "serialGroup": null,
+      "caseId": "legacy-feedback-overview",
+      "variant": "default",
+      "binding": "main"
+    },
+    {
       "file": "e2e/auth/scenario-detail-actions.spec.ts",
       "titlePath": [
         "シナリオ詳細 認証済みアクション",
@@ -5149,6 +4813,60 @@
       "fingerprint": "57a4a8180cde6d4fdf0da995b6652acaa1169df071889638daa778fb800f6762",
       "serialGroup": null,
       "caseId": "legacy-session-cancel-dismiss",
+      "variant": "default",
+      "binding": "main"
+    },
+    {
+      "file": "e2e/scenarios/search.spec.ts",
+      "titlePath": [
+        "シナリオ検索",
+        "シナリオ名で検索できる"
+      ],
+      "project": "mobile-chrome",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "annotations": [],
+      "key": "[\"app\",\"mobile-chrome\",\"e2e/scenarios/search.spec.ts\",[\"シナリオ検索\",\"シナリオ名で検索できる\"],0]",
+      "profile": "app",
+      "fingerprint": "53b0b6b3359c0d8c54d2b81f901b617a632590d10ddd85c8d367681d1ab65ec7",
+      "serialGroup": null,
+      "caseId": "legacy-search-overview",
+      "variant": "default",
+      "binding": "main"
+    },
+    {
+      "file": "e2e/sessions/public.spec.ts",
+      "titlePath": [
+        "セッション公開卓",
+        "セッション一覧ページが表示される"
+      ],
+      "project": "mobile-chrome",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "annotations": [],
+      "key": "[\"app\",\"mobile-chrome\",\"e2e/sessions/public.spec.ts\",[\"セッション公開卓\",\"セッション一覧ページが表示される\"],0]",
+      "profile": "app",
+      "fingerprint": "12c9868dbe64daf74251aa0cab22a72d1eb5aa90e21c44a641648de97f3195da",
+      "serialGroup": null,
+      "caseId": "legacy-public-sessions-overview",
+      "variant": "default",
+      "binding": "main"
+    },
+    {
+      "file": "e2e/auth/feedback.spec.ts",
+      "titlePath": [
+        "フィードバック一覧",
+        "ページヘッダーが表示される"
+      ],
+      "project": "mobile-chrome-auth",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "annotations": [],
+      "key": "[\"app\",\"mobile-chrome-auth\",\"e2e/auth/feedback.spec.ts\",[\"フィードバック一覧\",\"ページヘッダーが表示される\"],0]",
+      "profile": "app",
+      "fingerprint": "8751e844310524cda537cbf207a898e4dab588a140f882095b13af5fa9fb7654",
+      "serialGroup": null,
+      "caseId": "legacy-feedback-overview",
       "variant": "default",
       "binding": "main"
     },

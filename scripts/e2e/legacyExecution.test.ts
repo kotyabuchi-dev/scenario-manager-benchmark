@@ -397,8 +397,8 @@ describe('runtimeのskipと失敗', () => {
   });
 });
 
-describe('保存した348登録の対応表', () => {
-  it('旧348登録を299/20/9/2/18へ分類し、setupとStorybookを別に保つ', () => {
+describe('保存した旧348義務と物理実行先の対応表', () => {
+  it('物理328登録と統合元20義務を照合し、setupとStorybookを別に保つ', () => {
     const read = (name: string): unknown =>
       JSON.parse(
         readFileSync(
@@ -415,18 +415,27 @@ describe('保存した348登録の対応表', () => {
     const report = validateLegacyExecution({ legacy, execution });
     expect(report.issues).toEqual([]);
     expect(report.counts).toEqual({
-      total: 348,
-      local: 299,
-      replacement: 20,
+      total: 328,
+      local: 273,
+      replacement: 26,
       existingSkip: 9,
       existingFixme: 2,
       deferredLive: 18,
     });
     expect(legacy.setups).toHaveLength(1);
-    expect(legacy.registered).toHaveLength(39);
+    expect(legacy.registered).toHaveLength(45);
     expect(
       legacy.registered.filter(({ profile }) => profile === 'app'),
-    ).toHaveLength(20);
+    ).toHaveLength(26);
+    const absorbed = execution.entries.flatMap((entry) =>
+      entry.disposition === 'replacement' ? (entry.absorbed ?? []) : [],
+    );
+    const absorbedKeys = absorbed.map(({ origin }) => origin.registration.key);
+    const physicalKeys = new Set(execution.entries.map(({ key }) => key));
+    expect(absorbedKeys).toHaveLength(20);
+    expect(new Set(absorbedKeys).size).toBe(20);
+    expect(absorbedKeys.every((key) => !physicalKeys.has(key))).toBe(true);
+    expect(physicalKeys.size + absorbedKeys.length).toBe(348);
     const byKey = new Map(legacy.tests.map((entry) => [entry.key, entry]));
     for (const entry of execution.entries) {
       const source =

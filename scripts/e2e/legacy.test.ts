@@ -238,6 +238,24 @@ describe('legacy登録と移行', () => {
     });
     expect(checkLegacy(before.manifest, after.manifest)).toEqual([]);
   });
+  it('検証済み旧登録とbase全体が一致する削除だけを除外する', async () => {
+    const before = await snapshot(one, [{ marker }]);
+    const origin = before.manifest.tests[0];
+    if (isNil(origin)) throw new Error('legacy test不足');
+    const after = { ...before.manifest, tests: [] };
+    expect(checkLegacy(before.manifest, after).map(({ code }) => code)).toEqual(
+      ['REMOVED_LEGACY'],
+    );
+    expect(checkLegacy(before.manifest, after, [], [origin])).toEqual([]);
+    expect(
+      checkLegacy(
+        before.manifest,
+        after,
+        [],
+        [{ ...origin, fingerprint: 'f'.repeat(64) }],
+      ).map(({ code }) => code),
+    ).toEqual(['REMOVED_LEGACY']);
+  });
   it('setupをlegacy業務testの代わりに数えない', async () => {
     const before = await snapshot(one, [{ marker }]);
     const after = await snapshot(one, [{ marker, isSetup: true }]);

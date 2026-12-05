@@ -13,35 +13,32 @@ test.describe('セッション公開卓', () => {
     await sessionsPage.goto();
   });
 
-  test('セッション一覧ページが表示される', async ({ page }) => {
-    await expect(page).toHaveTitle(/セッション/);
-  });
+  test(
+    'セッション一覧ページが表示される',
+    {
+      tag: [
+        '@case:legacy-public-sessions-overview',
+        '@variant:default',
+        '@binding:main',
+      ],
+    },
+    async ({ page }) => {
+      await expect(page).toHaveTitle(/セッション/);
+      // 公開卓タブと件数表示を確認してからカードの有無を確認する。
+      await expect(sessionsPage.resultCount).toBeVisible();
+      await expect(sessionsPage.publicTabButton).toBeVisible();
+      const countText = await sessionsPage.resultCount.textContent();
+      const isZero = countText?.startsWith('0件');
 
-  test('デフォルトで「公開卓を探す」タブがアクティブ', async () => {
-    // 公開卓タブのコンテンツ（件数表示）がデフォルトで表示される
-    await expect(sessionsPage.resultCount).toBeVisible();
-    // 公開卓タブボタンが表示されている
-    await expect(sessionsPage.publicTabButton).toBeVisible();
-  });
-
-  test('セッションカードまたは空メッセージが表示される', async ({ page }) => {
-    // 件数表示を待ってからカードの有無を確認
-    await expect(sessionsPage.resultCount).toBeVisible();
-    const countText = await sessionsPage.resultCount.textContent();
-    const isZero = countText?.startsWith('0件');
-
-    if (isZero) {
-      await expect(
-        page.getByText('条件に一致するセッションが見つかりませんでした'),
-      ).toBeVisible();
-    } else {
-      await expect(sessionsPage.sessionCards.first()).toBeVisible();
-    }
-  });
-
-  test('検索結果の件数が表示される', async () => {
-    await expect(sessionsPage.resultCount).toBeVisible();
-  });
+      if (isZero) {
+        await expect(
+          page.getByText('条件に一致するセッションが見つかりませんでした'),
+        ).toBeVisible();
+      } else {
+        await expect(sessionsPage.sessionCards.first()).toBeVisible();
+      }
+    },
+  );
 
   test('ソートを変更するとURLに反映される', async ({ page }) => {
     await sessionsPage.selectSort('新着順');

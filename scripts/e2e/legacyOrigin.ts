@@ -55,7 +55,15 @@ export const verifyLegacyOrigins = async (
     string,
     ReturnType<typeof legacyManifestSchema.parse>
   >();
-  for (const entry of replacements) {
+  const origins = replacements.flatMap((entry) => [
+    { key: entry.key, fingerprint: entry.fingerprint, origin: entry.origin },
+    ...(entry.absorbed ?? []).map(({ origin }) => ({
+      key: origin.registration.key,
+      fingerprint: origin.registration.fingerprint,
+      origin,
+    })),
+  ]);
+  for (const entry of origins) {
     const { revision, registration } = entry.origin;
     let manifest = manifests.get(revision);
     if (isNil(manifest)) {

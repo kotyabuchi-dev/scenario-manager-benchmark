@@ -175,7 +175,7 @@ describe('旧test公式JSON結果の照合', () => {
     const replaced = results.filter(
       (result) => result.originFingerprint !== undefined,
     );
-    expect(replaced).toHaveLength(10);
+    expect(replaced).toHaveLength(11);
     for (const result of replaced) {
       expect(result.fingerprint).not.toBe(result.originFingerprint);
       expect(
@@ -212,7 +212,7 @@ describe('旧test公式JSON結果の照合', () => {
       );
     expect(() => parseLegacyProjectResults({ ...value, report })).toThrow();
   });
-  it('Playwright 1.57のlocation付き既存skipを正規化しmobileの48成功+9skipを受理する', () => {
+  it('Playwright 1.57のlocation付き既存skipを正規化しmobileの42成功+9skipを受理する', () => {
     const { value, report } = reportFor('mobile-chrome');
     for (const test of reportTests(report.suites))
       withLocation(test, {
@@ -221,9 +221,9 @@ describe('旧test公式JSON結果の照合', () => {
         column: 10,
       });
     const results = parseLegacyProjectResults({ ...value, report });
-    expect(results).toHaveLength(57);
+    expect(results).toHaveLength(51);
     expect(results.filter((result) => result.status === 'passed')).toHaveLength(
-      48,
+      42,
     );
     expect(
       results.filter((result) => result.status === 'skipped'),
@@ -292,7 +292,7 @@ describe('旧test公式JSON結果の照合', () => {
       'project結果',
     );
   });
-  it('各project単独の部分結果を検証し、全4project330件を集約する', () => {
+  it('各project単独の部分結果を検証し、全4project310件を集約する', () => {
     const projects = [
       ...new Set(legacy.tests.map((entry) => entry.project)),
     ].map((project) => {
@@ -302,8 +302,8 @@ describe('旧test公式JSON結果の照合', () => {
         results: parseLegacyProjectResults({ ...value, report }),
       };
     });
-    expect(projects[0]?.results.length).toBeLessThan(330);
-    expect(aggregateLegacyResults({ ...input(), projects })).toHaveLength(330);
+    expect(projects[0]?.results.length).toBeLessThan(310);
+    expect(aggregateLegacyResults({ ...input(), projects })).toHaveLength(310);
     expect(() =>
       aggregateLegacyResults({ ...input(), projects: projects.slice(0, 1) }),
     ).toThrow('全project');

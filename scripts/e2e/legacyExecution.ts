@@ -28,6 +28,11 @@ const controlAnnotations = (annotations: LegacyEntry['annotations']) =>
     .filter(({ type }) => ['skip', 'fixme', 'fail'].includes(type))
     .map(({ type, description }) => JSON.stringify([type, description ?? null]))
     .sort();
+const hasAbsorbedControl = (entry: LegacyEntry) =>
+  entry.annotations.some(({ type }) =>
+    ['skip', 'fixme', 'fail', 'only', 'todo'].includes(type),
+  );
+
 const sameAnnotations = (
   left: LegacyEntry['annotations'],
   right: LegacyEntry['annotations'],
@@ -71,7 +76,8 @@ const checkBaseline = (
       old.disposition === 'replacement' &&
       (entry.disposition !== 'replacement' ||
         JSON.stringify(old.origin) !== JSON.stringify(entry.origin) ||
-        JSON.stringify(old.replacement) !== JSON.stringify(entry.replacement))
+        JSON.stringify(old.replacement) !== JSON.stringify(entry.replacement) ||
+        JSON.stringify(old.absorbed) !== JSON.stringify(entry.absorbed))
     )
       add(
         'REPLACEMENT_BASELINE_CHANGED',
@@ -95,8 +101,31 @@ const checkBaseline = (
         '新しい未実行分類またはskip条件への変更は認められません。',
       );
   }
+  const covered = new Set<string>();
+  for (const entry of current.values()) {
+    if (entry.disposition !== 'replacement') continue;
+    const priorAnchor = previous.get(entry.key);
+    for (const absorbed of entry.absorbed ?? []) {
+      const original = absorbed.origin.registration;
+      const prior = previous.get(original.key);
+      const alreadyFrozen =
+        priorAnchor?.disposition === 'replacement' &&
+        JSON.stringify(priorAnchor.absorbed) === JSON.stringify(entry.absorbed);
+      if (
+        !alreadyFrozen &&
+        (prior?.disposition !== 'local' ||
+          prior.fingerprint !== original.fingerprint)
+      )
+        add(
+          'ABSORBED_BASELINE_MISMATCH',
+          original.key,
+          '統合元は信頼するbaseのlocal登録と一致する必要があります。',
+        );
+      covered.add(original.key);
+    }
+  }
   for (const key of previous.keys())
-    if (!current.has(key))
+    if (!current.has(key) && !covered.has(key))
       add('REMOVED_EXECUTION_ENTRY', key, '旧testの実行先が失われています。');
 };
 
@@ -242,6 +271,7 @@ export const validateLegacyExecution = (input: LegacyExecutionInput) => {
       .map((entry) => [entry.key, entry]),
   );
   const targets = new Set<string>();
+  const absorbedKeys = new Set<string>();
   for (const entry of entries.values()) {
     if (entry.disposition !== 'replacement') continue;
     const origin = entry.origin.registration;
@@ -264,7 +294,48 @@ export const validateLegacyExecution = (input: LegacyExecutionInput) => {
         '置換元と旧目録の登録が一致しません。',
       );
     if (isNil(original)) source.set(entry.key, origin);
+    for (const absorbed of entry.absorbed ?? []) {
+      const item = absorbed.origin.registration;
+      if (
+        absorbedKeys.has(item.key) ||
+        entries.has(item.key) ||
+        source.has(item.key) ||
+        separate.has(item.key)
+      )
+        add(
+          'DUPLICATE_ABSORBED',
+          item.key,
+          '統合元は他の登録と重複できません。',
+        );
+      absorbedKeys.add(item.key);
+      if (
+        item.key !== legacyKey(item.profile, item) ||
+        item.profile !== 'app' ||
+        item.profile !== origin.profile ||
+        item.project !== origin.project ||
+        item.file !== origin.file ||
+        item.repeatEachIndex !== 0 ||
+        origin.repeatEachIndex !== 0 ||
+        !isNil(item.serialGroup) ||
+        !isNil(origin.serialGroup) ||
+        item.expectedStatus !== 'passed' ||
+        origin.expectedStatus !== 'passed' ||
+        hasAbsorbedControl(item) ||
+        hasAbsorbedControl(origin)
+      )
+        add(
+          'ABSORBED_ORIGIN_MISMATCH',
+          item.key,
+          '統合元と置換元のidentityまたは実行状態が一致しません。',
+        );
+    }
     const target = registered.get(entry.key);
+    if (entry.absorbed && !isNil(target) && hasAbsorbedControl(target))
+      add(
+        'ABSORBED_TARGET_CONTROL',
+        entry.key,
+        '統合先にskipやonlyなどの制御注釈を付けられません。',
+      );
     const targetId = JSON.stringify([
       origin.profile,
       origin.project,

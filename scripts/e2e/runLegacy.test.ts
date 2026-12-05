@@ -284,7 +284,7 @@ describe('legacy実行の集約と中断', () => {
       'private-origin-error',
     );
   });
-  it('guard列挙と全348登録を照合してから4projectを順に実行し330件を集約する', async () => {
+  it('guard列挙と物理328登録を照合してから4projectを順に実行し310件を集約する', async () => {
     const value = await setup();
     const verification = vi.fn((project: string) => ({
       context: { ...verificationFixture().report.context, stageId: project },
@@ -298,8 +298,8 @@ describe('legacy実行の集約と中断', () => {
       vi.mocked(runLegacyProject).mock.calls.map((call) => call[4]),
     ).toEqual(verification.mock.results.map(({ value }) => value));
     expect(result.status).toBe('passed');
-    expect(result.results).toHaveLength(330);
-    expect(result.safeResults).toHaveLength(330);
+    expect(result.results).toHaveLength(310);
+    expect(result.safeResults).toHaveLength(310);
     expect(result.projects.map((project) => project.runId)).toEqual([
       'run-1',
       'run-2',
@@ -543,12 +543,12 @@ describe('legacy実行の集約と中断', () => {
 
 describe('legacy割当実行', () => {
   const scope = ['chromium-auth', 'chromium'] as const;
-  it('指定した順に2projectだけ実行し、全登録を検査して安全な165結果を返す', async () => {
+  it('指定した順に2projectだけ実行し、全登録を検査して安全な155結果を返す', async () => {
     const value = await setup();
     const result = await runLegacyScoped(value.root, scope);
     expect(result.status).toBe('scoped-passed');
     expect(result.projects.map(({ project }) => project)).toEqual(scope);
-    expect(result.results).toHaveLength(165);
+    expect(result.results).toHaveLength(155);
     expect(result.results).toEqual(result.safeResults);
     expect(aggregateLegacyResults).not.toHaveBeenCalled();
     expect(

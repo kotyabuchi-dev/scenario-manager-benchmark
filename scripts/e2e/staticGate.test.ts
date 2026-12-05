@@ -39,6 +39,7 @@ vi.mock('./surfaceGate', async (original) => ({
 
 // Windowsの高負荷時も、複数のguard付きcollectorと後始末の完了を待つ。
 const STATIC_GATE_TIMEOUT_MS = 90_000;
+const LEGACY_EXECUTION_ARTIFACT = 'e2e/ledger/legacy-execution.json';
 const roots: string[] = [];
 let seedRoot: string | undefined;
 let seed: Awaited<ReturnType<typeof seedFixture>>;
@@ -512,6 +513,66 @@ describe('M1静的品質ゲートの接続', { timeout: STATIC_GATE_TIMEOUT_MS }
     );
   });
 
+  it.each([
+    'missing',
+    'removed',
+  ] as const)('baseにあるabsorbedの現行%sを拒否する', async (change) => {
+    const { root, base, state } = await createFixture();
+    const old = state.legacy.tests.filter((entry) => entry.profile === 'app');
+    const [anchor, origin] = old;
+    if (isNil(anchor) || isNil(origin)) throw new Error('legacy fixture不足');
+    const replacement = {
+      key: anchor.key,
+      fingerprint: anchor.fingerprint,
+      disposition: 'replacement' as const,
+      reason: 'fixture',
+      origin: { revision: base, registration: anchor },
+      replacement: { caseId: 'fixture', variant: 'default', binding: 'main' },
+      absorbed: [
+        {
+          origin: { revision: base, registration: origin },
+          checks: ['fixture'],
+        },
+      ],
+    };
+    const execution = {
+      schemaVersion: 1 as const,
+      entries: [
+        replacement,
+        ...old.slice(2).map(({ key, fingerprint }) => ({
+          key,
+          fingerprint,
+          disposition: 'local' as const,
+        })),
+      ],
+    };
+    await json(root, LEGACY_EXECUTION_ARTIFACT, execution);
+    const comparisonBase = commit(root);
+    if (change === 'missing') await rm(join(root, LEGACY_EXECUTION_ARTIFACT));
+    else {
+      const { absorbed: _removed, ...withoutAbsorbed } = replacement;
+      await json(root, LEGACY_EXECUTION_ARTIFACT, {
+        ...execution,
+        entries: [withoutAbsorbed, ...execution.entries.slice(1)],
+      });
+    }
+    const current = structuredClone(state);
+    current.legacy.tests = current.legacy.tests.filter(
+      ({ key }) => key !== anchor.key && key !== origin.key,
+    );
+    current.legacy.registered.push({ ...anchor, ...replacement.replacement });
+    await expect(
+      checkStaticState({
+        root,
+        state: current,
+        revisions: { base: comparisonBase, head: comparisonBase },
+      }),
+    ).rejects.toThrow(
+      change === 'missing'
+        ? '現在legacy実行台帳がありません'
+        : 'legacy実行台帳が一致しません',
+    );
+  });
   it('旧testを消して目録を再生成してもbaseの登録から削除を検出する', async () => {
     const { root, check } = await createFixture();
     await write(

@@ -3,6 +3,8 @@
     "id": "app",
     "layer": "browser",
     "executions": [
+      { "project": "chromium", "runtime": "next-production" },
+      { "project": "mobile-chrome", "runtime": "next-production" },
       { "project": "chromium-auth", "runtime": "next-production" },
       { "project": "mobile-chrome-auth", "runtime": "next-production" }
     ]

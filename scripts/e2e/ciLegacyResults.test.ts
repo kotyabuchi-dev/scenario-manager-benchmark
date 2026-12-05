@@ -138,12 +138,12 @@ describe('CI legacyの正本・共通report照合', () => {
           { type: 'custom', description: 'attempt note' },
         ];
     }
-    expect(validateCiLegacyResults(value)).toHaveLength(165);
+    expect(validateCiLegacyResults(value)).toHaveLength(155);
   });
 
   it('現行の置換・承認skip/fixmeを含む割当実行行を照合する', () => {
     const value = fixture();
-    expect(validateCiLegacyResults(value)).toHaveLength(165);
+    expect(validateCiLegacyResults(value)).toHaveLength(155);
   });
 
   it.each([

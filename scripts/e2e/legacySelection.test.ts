@@ -34,7 +34,7 @@ describe('旧testのexact選択', () => {
       const selection = createLegacySelection({ ...input(), project });
       expect(
         selection.entries.filter((entry) => 'caseId' in entry),
-      ).toHaveLength(10);
+      ).toHaveLength(11);
       expect(selection.entries).toEqual(
         expect.arrayContaining([
           expect.objectContaining({
@@ -45,7 +45,7 @@ describe('旧testのexact選択', () => {
           }),
         ]),
       );
-      expect(selection.keys).toHaveLength(108);
+      expect(selection.keys).toHaveLength(104);
     }
   });
 
@@ -64,16 +64,16 @@ describe('旧testのexact選択', () => {
     else first[mode] = 'different';
     expect(() => createLegacySelection(value)).toThrow();
   });
-  it('全348登録を照合したうえで4projectの非deferred330件だけを選択する', () => {
+  it('物理328登録を照合したうえで4projectの非deferred310件だけを選択する', () => {
     const value = input();
-    expect(value.currentLegacy.tests).toHaveLength(328);
-    expect(value.currentLegacy.registered).toHaveLength(20);
+    expect(value.currentLegacy.tests).toHaveLength(302);
+    expect(value.currentLegacy.registered).toHaveLength(26);
     const selections = [
       ...new Set(legacy.tests.map((entry) => entry.project)),
     ].map((project) => createLegacySelection({ ...value, project }));
     expect(
       selections.reduce((count, selection) => count + selection.keys.length, 0),
-    ).toBe(330);
+    ).toBe(310);
     const selected = createLegacySelection(value);
     expect(selected.testList.split('\n').filter(Boolean)).toEqual(
       selected.entries.map(

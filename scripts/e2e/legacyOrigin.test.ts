@@ -113,6 +113,34 @@ const fixture = (bucket = 'tests') => {
 };
 
 describe('replacement originのGit object証明', () => {
+  it('統合元も祖先manifestの実登録と完全一致する必要がある', async () => {
+    const input = fixture();
+    const other = structuredClone(input.entry.origin.registration);
+    other.titlePath = ['元のsuite', '別のtest'];
+    other.key = legacyKey(other.profile, other);
+    input.manifest.tests.push(other);
+    input.writeManifest();
+    const revision = input.commit();
+    Reflect.set(input.entry, 'absorbed', [
+      {
+        origin: { revision, registration: structuredClone(other) },
+        checks: ['件数表示を確認'],
+      },
+    ]);
+    await expect(
+      verifyLegacyOrigins(input.root, input.execution),
+    ).resolves.toBeUndefined();
+    other.fingerprint = 'b'.repeat(64);
+    Reflect.set(input.entry, 'absorbed', [
+      {
+        origin: { revision, registration: other },
+        checks: ['件数表示を確認'],
+      },
+    ]);
+    await expect(
+      verifyLegacyOrigins(input.root, input.execution),
+    ).rejects.toThrow('旧app登録');
+  });
   it('同じrevisionは一度だけ取得し、working treeの偽造を参照しない', async () => {
     const input = fixture();
     input.write('e2e/ledger/legacy-tests.generated.json', '{}');

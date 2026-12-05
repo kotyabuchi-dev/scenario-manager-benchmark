@@ -14,31 +14,32 @@ test.describe('シナリオ検索', () => {
     await scenariosPage.goto();
   });
 
-  test('シナリオ一覧ページが表示される', async ({ page }) => {
-    await expect(page).toHaveTitle(/シナリオ検索/);
-  });
+  test(
+    'シナリオ名で検索できる',
+    {
+      tag: [
+        '@case:legacy-search-overview',
+        '@variant:default',
+        '@binding:main',
+      ],
+    },
+    async ({ page }) => {
+      await expect(page).toHaveTitle(/シナリオ検索/);
+      await expect(scenariosPage.scenarioCards.first()).toBeVisible();
+      await expect(scenariosPage.resultCount).toBeVisible();
+      await expect(scenariosPage.searchInput).toBeVisible();
 
-  test('シナリオカードが表示される', async () => {
-    await expect(scenariosPage.scenarioCards.first()).toBeVisible();
-  });
+      // 表示済みのカード名を使い、特定のシードデータ名に依存しない。
+      const searchKeyword = (
+        await scenariosPage.scenarioCards.first().locator('h3').textContent()
+      )?.trim();
+      expect(searchKeyword).toBeTruthy();
 
-  test('検索結果の件数が表示される', async () => {
-    await expect(scenariosPage.resultCount).toBeVisible();
-  });
-
-  test('シナリオ名で検索できる', async ({ page }) => {
-    await expect(scenariosPage.searchInput).toBeVisible();
-
-    // 表示済みのカード名を使い、特定のシードデータ名に依存しない。
-    const searchKeyword = (
-      await scenariosPage.scenarioCards.first().locator('h3').textContent()
-    )?.trim();
-    expect(searchKeyword).toBeTruthy();
-
-    await scenariosPage.search(searchKeyword ?? '');
-    await expect(page).toHaveURL(/q=/);
-    await expect(scenariosPage.scenarioCards.first()).toBeVisible();
-  });
+      await scenariosPage.search(searchKeyword ?? '');
+      await expect(page).toHaveURL(/q=/);
+      await expect(scenariosPage.scenarioCards.first()).toBeVisible();
+    },
+  );
 
   test('検索結果が0件の場合、空メッセージが表示される', async () => {
     await scenariosPage.search('存在しないシナリオ_E2E_12345');

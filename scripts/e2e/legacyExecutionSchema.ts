@@ -21,6 +21,18 @@ export const legacyExecutionEntrySchema = z.discriminatedUnion('disposition', [
       registration: legacyEntrySchema.strict(),
     }),
     replacement: z.strictObject({ caseId: text, variant: text, binding: text }),
+    absorbed: z
+      .array(
+        z.strictObject({
+          origin: z.strictObject({
+            revision: z.string().regex(/^[a-f0-9]{40}$/),
+            registration: legacyEntrySchema.strict(),
+          }),
+          checks: z.array(text).min(1),
+        }),
+      )
+      .min(1)
+      .optional(),
   }),
   z.strictObject({
     ...identity,

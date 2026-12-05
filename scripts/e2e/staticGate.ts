@@ -30,6 +30,9 @@ import {
   legacyManifestSchema,
   legacyMigrationSchema,
 } from './legacy';
+import { validateLegacyExecution } from './legacyExecution';
+import { legacyExecutionSchema } from './legacyExecutionSchema';
+import { verifyLegacyOrigins } from './legacyOrigin';
 import {
   comparePolicy,
   policyMigrationSchema,
@@ -63,6 +66,7 @@ export const ARTIFACTS = {
   legacy: 'e2e/ledger/legacy-tests.generated.json',
   migrations: 'e2e/ledger/migrations.json',
 } as const;
+const LEGACY_EXECUTION_ARTIFACT = 'e2e/ledger/legacy-execution.json';
 const sha = z.string().regex(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/);
 export const migrationsSchema = z.strictObject({
   schemaVersion: z.literal(1),
@@ -483,14 +487,54 @@ export const checkStaticState = async ({
   issues.push(
     ...validatePolicyMigrations(policyDeltas, migration?.policy ?? []),
   );
+  const executionText = readArtifact(root, LEGACY_EXECUTION_ARTIFACT);
+  const execution = isNil(executionText)
+    ? undefined
+    : legacyExecutionSchema.parse(
+        parseArtifact(executionText, LEGACY_EXECUTION_ARTIFACT),
+      );
+  const baseExecutionText = readRevisionFile(
+    root,
+    historyBase ?? revisions.base,
+    LEGACY_EXECUTION_ARTIFACT,
+  );
+  const baselineExecution = isNil(baseExecutionText)
+    ? undefined
+    : legacyExecutionSchema.parse(
+        parseArtifact(baseExecutionText, LEGACY_EXECUTION_ARTIFACT),
+      );
+  const absorbedEntries = (value: typeof execution) =>
+    value?.entries.flatMap((entry) =>
+      entry.disposition === 'replacement' ? (entry.absorbed ?? []) : [],
+    ) ?? [];
+  const absorbed = absorbedEntries(execution);
+  if (absorbed.length > 0 || absorbedEntries(baselineExecution).length > 0) {
+    if (isNil(baseLegacyText))
+      throw new Error('absorbed移行の比較元legacy目録がありません');
+    if (isNil(baselineExecution))
+      throw new Error('absorbed移行の比較元legacy実行台帳がありません');
+    if (isNil(execution))
+      throw new Error('absorbed移行の現在legacy実行台帳がありません');
+    const validation = validateLegacyExecution({
+      legacy: state.legacy,
+      execution,
+      baselineExecution,
+    });
+    if (validation.issues.length > 0)
+      throw new Error('absorbed移行のlegacy実行台帳が一致しません');
+    await verifyLegacyOrigins(root, execution);
+  }
   if (!isNil(baseLegacyText)) {
     const baseLegacy = legacyManifestSchema.parse(
       parseArtifact(baseLegacyText, ARTIFACTS.legacy),
     );
     issues.push(
-      ...checkLegacy(baseLegacy, state.legacy, migration?.legacy ?? []).map(
-        ({ key, ...issue }) => ({ ...issue, subject: key }),
-      ),
+      ...checkLegacy(
+        baseLegacy,
+        state.legacy,
+        migration?.legacy ?? [],
+        absorbed.map(({ origin }) => origin.registration),
+      ).map(({ key, ...issue }) => ({ ...issue, subject: key })),
     );
   }
   return {

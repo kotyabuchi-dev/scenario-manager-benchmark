@@ -8,6 +8,7 @@ import { readTestTags } from './testTags';
 import { createHash } from 'node:crypto';
 import { readFile, realpath } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 
 import type { DiscoveredTest, Discovery } from './discoverySchema';
 
@@ -187,6 +188,7 @@ export const checkLegacy = (
   baseInput: LegacyManifest,
   currentInput: LegacyManifest,
   migrationInput: LegacyMigration[] = [],
+  absorbedOrigins: readonly LegacyManifest['tests'][number][] = [],
 ) => {
   const base = legacyManifestSchema.parse(baseInput);
   const current = legacyManifestSchema.parse(currentInput);
@@ -261,6 +263,7 @@ export const checkLegacy = (
     if (
       !now.has(entry.key) &&
       !registered.has(entry.key) &&
+      !absorbedOrigins.some((origin) => isDeepStrictEqual(origin, entry)) &&
       ![...moved.values()].some((migration) => migration.from === entry.key)
     ) {
       issues.push({

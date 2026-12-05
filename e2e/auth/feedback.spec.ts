@@ -14,29 +14,23 @@ test.describe('フィードバック一覧', () => {
     await feedbackPage.goto();
   });
 
-  test('ページヘッダーが表示される', async () => {
-    await expect(feedbackPage.heading).toBeVisible();
-  });
-
-  test('検索入力が表示される', async () => {
-    await expect(feedbackPage.searchInput).toBeVisible();
-  });
-
-  test('新規投稿ボタンが表示される', async () => {
-    await expect(feedbackPage.newPostButton).toBeVisible();
-  });
-
-  test('フィードバック件数が表示される', async () => {
-    await expect(feedbackPage.resultCount).toBeVisible();
-  });
-
-  test('フィードバックカードが表示される', async () => {
-    // データがある場合のみ
-    const count = await feedbackPage.feedbackCards.count();
-    if (count > 0) {
+  test(
+    'ページヘッダーが表示される',
+    {
+      tag: [
+        '@case:legacy-feedback-overview',
+        '@variant:default',
+        '@binding:main',
+      ],
+    },
+    async () => {
+      await expect(feedbackPage.heading).toBeVisible();
+      await expect(feedbackPage.searchInput).toBeVisible();
+      await expect(feedbackPage.newPostButton).toBeVisible();
+      await expect(feedbackPage.resultCount).toBeVisible();
       await expect(feedbackPage.feedbackCards.first()).toBeVisible();
-    }
-  });
+    },
+  );
 
   test('カードをクリックすると詳細ページに遷移する', async ({ page }) => {
     const count = await feedbackPage.feedbackCards.count();
