@@ -1,13 +1,15 @@
 name: Test
 
 on:
-  pull_request:
-    branches: [main, develop, feat/ui-local-test-prerequisite]
-  push:
-    branches: [main, develop]
-  schedule:
-    - cron: '30 18 * * 0'
   workflow_dispatch:
+    inputs:
+      runner:
+        description: E2E runner
+        required: true
+        type: choice
+        options:
+          - ubuntu-24.04
+          - blacksmith-4vcpu-ubuntu-2404
 
 permissions:
   contents: read
@@ -106,7 +108,7 @@ jobs:
     name: E2E required
     env: &e2e-runtime-env
       SUPABASE_INTERNAL_IMAGE_REGISTRY: public.ecr.aws
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     needs: planner
     steps:
@@ -153,7 +155,7 @@ jobs:
   e2e-legacy-desktop:
     name: E2E legacy-desktop
     env: *e2e-runtime-env
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 60
     needs: planner
     steps:
@@ -190,7 +192,7 @@ jobs:
   e2e-legacy-mobile:
     name: E2E legacy-mobile
     env: *e2e-runtime-env
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 60
     needs: planner
     steps:
