@@ -1,6 +1,6 @@
-import { BasePage } from './base-page';
+import { expect, type Locator, type Page } from '@playwright/test';
 
-import type { Locator, Page } from '@playwright/test';
+import { BasePage } from './base-page';
 
 /**
  * 申請管理ページのPage Object
@@ -26,18 +26,19 @@ export class ApplicationsPage extends BasePage {
   /** フィルター Select を開く */
   async openFilter() {
     await this.filterTrigger.click();
+    await expect(this.filterTrigger).toHaveAttribute('aria-expanded', 'true');
   }
 
   /** ラベルからフィルターの選択肢ロケータを取得 */
   filterOption(label: string): Locator {
     return this.page
-      .locator('[data-scope="select"][data-part="item"]')
-      .filter({ hasText: label });
+      .getByRole('listbox')
+      .getByRole('option', { name: label, exact: true });
   }
 
   /** フィルターを選択（trigger を開いて option をクリック） */
   async selectFilter(label: string) {
-    await this.filterTrigger.click();
+    await this.openFilter();
     await this.filterOption(label).click();
   }
 }

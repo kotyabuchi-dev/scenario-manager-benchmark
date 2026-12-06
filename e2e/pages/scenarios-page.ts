@@ -1,6 +1,6 @@
-import { BasePage } from './base-page';
+import { expect, type Locator, type Page } from '@playwright/test';
 
-import type { Locator, Page } from '@playwright/test';
+import { BasePage } from './base-page';
 
 /** シナリオ一覧の操作と、2ペイン時の一覧領域を表す。 */
 export class ScenariosPage extends BasePage {
@@ -70,9 +70,10 @@ export class ScenariosPage extends BasePage {
 
   async selectSort(label: string) {
     await this.sortTrigger.click();
+    await expect(this.sortTrigger).toHaveAttribute('aria-expanded', 'true');
     await this.page
-      .locator('[data-scope="select"][data-part="item"]')
-      .filter({ hasText: label })
+      .getByRole('listbox')
+      .getByRole('option', { name: label, exact: true })
       .click();
   }
 }
