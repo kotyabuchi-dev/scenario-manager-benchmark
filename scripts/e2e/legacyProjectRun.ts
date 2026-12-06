@@ -20,6 +20,7 @@ import { readArtifact } from './ledgerArtifacts';
 import { parseLegacyProjectResults } from './legacyResults';
 import { createLegacySelection } from './legacySelection';
 import { playwrightSourceMapOptions } from './playwrightSourceMaps';
+import { writeProgressStderr } from './progressStderr';
 import {
   type VerificationStageHooks,
   verificationEnvironment,
@@ -46,6 +47,71 @@ import type { LegacyExecutionResult } from './legacyExecutionSchema';
 import type { LegacySelectionInput } from './legacySelection';
 
 const runtimeSchema = z.object({ dockerHost: z.string() });
+
+const selectDiagnosticSpec = z.object({
+  file: z.string(),
+  title: z.string(),
+  tests: z.array(
+    z.object({
+      results: z.array(
+        z.object({
+          status: z.string(),
+          errors: z.array(z.object({ message: z.string().optional() })),
+        }),
+      ),
+    }),
+  ),
+});
+
+const diagnoseSelectFailures = (suite: unknown, project: LegacyProject) => {
+  const parsed = z
+    .object({
+      suites: z.array(z.unknown()).default([]),
+      specs: z.array(selectDiagnosticSpec).default([]),
+    })
+    .safeParse(suite);
+  if (!parsed.success) return;
+  for (const { file, title, tests } of parsed.data.specs) {
+    const path = file.replace(/^e2e\//, '');
+    const target =
+      path === 'scenarios/search.spec.ts' &&
+      title === 'ソートを変更するとURLに反映される'
+        ? 'scenario-sort'
+        : path === 'auth/session-subpages.spec.ts' &&
+            (title === 'ステータスフィルターに3つの選択肢がある' ||
+              title === 'フィルター切り替えが動作する')
+          ? 'application-filter'
+          : undefined;
+    if (isNil(target)) continue;
+    for (const { results } of tests) {
+      for (const { errors } of results.filter(
+        ({ status }) => status === 'failed' || status === 'timedOut',
+      )) {
+        const detail = errors.map(({ message }) => message ?? '').join('\n');
+        const markers = [
+          'locator.click',
+          'toBeVisible',
+          'toContainText',
+          'toHaveURL',
+          'data-part="item"',
+          'ステータスでフィルター',
+          '並び替え',
+          'intercepts pointer events',
+          'not visible',
+          'hidden',
+          'detached',
+          'strict mode violation',
+          'element(s) not found',
+        ].filter((marker) => detail.includes(marker));
+        writeProgressStderr(
+          `[select-diagnostic] ${JSON.stringify({ project, target, markers })}\n`,
+        );
+      }
+    }
+  }
+  for (const child of parsed.data.suites)
+    diagnoseSelectFailures(child, project);
+};
 
 type LegacyProgress = { project: LegacyProject; phase: string; runId?: string };
 
@@ -233,9 +299,12 @@ export const runLegacyProject = async (
                     if (isNil(report))
                       throw new Error('legacy browser結果がありません。');
                     app.recordBrowserReport(report);
+                    const parsedReport = JSON.parse(report);
+                    if (browserFailed && process.env.GITHUB_ACTIONS === 'true')
+                      diagnoseSelectFailures(parsedReport, input.project);
                     state.results = parseLegacyProjectResults({
                       ...input,
-                      report: JSON.parse(report),
+                      report: parsedReport,
                     });
                     if (browserFailed)
                       throw new Error('legacy browser commandが失敗しました。');
